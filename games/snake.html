@@ -1,4 +1,4 @@
-<p>Score: <b id=s>0</b></p><canvas id=c width=300 height=300></canvas>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Snake</title><link rel=stylesheet href=../style.css><p><a href=../index.html>← Home</a></p><p>Score: <b id=s>0</b></p><canvas id=c width=300 height=300></canvas>
 <p><button onclick="d(0,-1)">⬆</button></p><p><button onclick="d(-1,0)">⬅</button><button onclick="d(0,1)">⬇</button><button onclick="d(1,0)">➡</button></p><button onclick=init()>Restart</button>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d'),N=15,S=20;let sn,f,vx,vy,sc,t;

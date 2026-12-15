@@ -1,4 +1,4 @@
-<p>Moves: <b id=m>0</b></p><div class=grid id=g style="grid-template-columns:repeat(4,1fr)"></div><button onclick=init()>Restart</button>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Memory</title><link rel=stylesheet href=../style.css><p><a href=../index.html>← Home</a></p><p>Moves: <b id=m>0</b></p><div class=grid id=g style="grid-template-columns:repeat(4,1fr)"></div><button onclick=init()>Restart</button>
 <script>
 let a,o,lock,mv;
 function init(){const e=['🍎','🍌','🍇','🍓','🍒','🥝','🍉','🍋'];a=[...e,...e].sort(()=>Math.random()-.5);o=[];lock=false;mv=0;m.textContent=0;g.innerHTML='';a.forEach((v,i)=>{const b=document.createElement('button');b.className='cell';b.textContent='❓';b.onclick=()=>flip(b,i);g.appendChild(b)})}
