@@ -1,0 +1,7 @@
+<p>Moves: <b id=m>0</b></p><div class=grid id=g style="grid-template-columns:repeat(4,1fr)"></div><button onclick=init()>Restart</button>
+<script>
+let a,o,lock,mv;
+function init(){const e=['🍎','🍌','🍇','🍓','🍒','🥝','🍉','🍋'];a=[...e,...e].sort(()=>Math.random()-.5);o=[];lock=false;mv=0;m.textContent=0;g.innerHTML='';a.forEach((v,i)=>{const b=document.createElement('button');b.className='cell';b.textContent='❓';b.onclick=()=>flip(b,i);g.appendChild(b)})}
+function flip(b,i){if(lock||b.dataset.d||o.some(p=>p.i==i))return;b.textContent=a[i];o.push({b,i});if(o.length==2){mv++;m.textContent=mv;const[p,q]=o;if(a[p.i]==a[q.i]){p.b.dataset.d=q.b.dataset.d=1;o=[];if(document.querySelectorAll('[data-d]').length==16)setTimeout(()=>alert('Jeet gaye! Moves: '+mv),300)}else{lock=true;setTimeout(()=>{p.b.textContent=q.b.textContent='❓';o=[];lock=false},700)}}}
+init()
+</script>

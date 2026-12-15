@@ -1,0 +1,6 @@
+<p id=st>X ki baari</p><div class=grid id=g style="grid-template-columns:repeat(3,1fr)"></div><button onclick=init()>Restart</button>
+<script>
+let b,p,end;const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function init(){b=Array(9).fill('');p='X';end=false;st.textContent='X ki baari';g.innerHTML='';b.forEach((_,i)=>{const e=document.createElement('button');e.className='cell';e.onclick=()=>{if(b[i]||end)return;b[i]=p;e.textContent=p;if(W.some(l=>l.every(k=>b[k]==p))){st.textContent=p+' jeet gaya!';end=true}else if(b.every(v=>v)){st.textContent='Draw';end=true}else{p=p=='X'?'O':'X';st.textContent=p+' ki baari'}};g.appendChild(e)})}
+init()
+</script>

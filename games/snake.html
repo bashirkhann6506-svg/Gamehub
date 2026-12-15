@@ -1,0 +1,15 @@
+<p>Score: <b id=s>0</b></p><canvas id=c width=300 height=300></canvas>
+<p><button onclick="d(0,-1)">⬆</button></p><p><button onclick="d(-1,0)">⬅</button><button onclick="d(0,1)">⬇</button><button onclick="d(1,0)">➡</button></p><button onclick=init()>Restart</button>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),N=15,S=20;let sn,f,vx,vy,sc,t;
+function init(){sn=[{x:7,y:7}];vx=1;vy=0;sc=0;s.textContent=0;food();clearInterval(t);t=setInterval(tick,140)}
+function food(){f={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}
+function d(a,b){if(a!==-vx||b!==-vy){vx=a;vy=b}}
+function tick(){const h={x:sn[0].x+vx,y:sn[0].y+vy};
+if(h.x<0||h.y<0||h.x>=N||h.y>=N||sn.some(p=>p.x==h.x&&p.y==h.y)){clearInterval(t);return}
+sn.unshift(h);if(h.x==f.x&&h.y==f.y){sc++;s.textContent=sc;food()}else sn.pop();
+x.fillStyle='#000';x.fillRect(0,0,300,300);x.fillStyle='red';x.fillRect(f.x*S,f.y*S,S-2,S-2);x.fillStyle='#0f0';sn.forEach(p=>x.fillRect(p.x*S,p.y*S,S-2,S-2))}
+const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+document.onkeydown=e=>K[e.key]&&d(...K[e.key]);
+init()
+</script>

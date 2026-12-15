@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GameHub</title><link rel=stylesheet href=style.css></head><body><header><h1>🎮 GameHub</h1><input id=q placeholder="Search games"></header><div id=list></div>
+<script>
+let G=[];const L=document.getElementById('list');
+function show(t){L.innerHTML=G.filter(g=>g.name.toLowerCase().includes(t)).map(g=>`<a class=card href="${g.url}"><span>${g.icon}</span>${g.name}</a>`).join('')}
+fetch('games.json').then(r=>r.json()).then(d=>{G=d;show('')});
+q.oninput=e=>show(e.target.value.toLowerCase())
+</script></body></html>
