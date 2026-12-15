@@ -1,7 +1,2 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GameHub</title><link rel=stylesheet href=style.css></head><body><header><h1>🎮 GameHub</h1><input id=q placeholder="Search games"></header><div id=list></div>
-<script>
-let G=[];const L=document.getElementById('list');
-function show(t){L.innerHTML=G.filter(g=>g.name.toLowerCase().includes(t)).map(g=>`<a class=card href="${g.url}"><span>${g.icon}</span>${g.name}</a>`).join('')}
-fetch('games.json').then(r=>r.json()).then(d=>{G=d;show('')});
-q.oninput=e=>show(e.target.value.toLowerCase())
-</script></body></html>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GameHub - Play Free Online Games: Snake, Memory, Tic Tac Toe</title><meta name=description content="Play free online games in your browser: Snake, Memory and Tic Tac Toe. No download or sign up. Works on phone and PC."><link rel=canonical href="https://bashirkhann6506-svg.github.io/Gamehub/"><link rel=stylesheet href=style.css></head><body><header><h1>🎮 GameHub</h1><p>Free online games. No download, no sign up.</p><input id=q placeholder="Search games"></header><div id=list><a class=card href=games/snake.html><span>🐍</span>Snake</a><a class=card href=games/memory.html><span>🧠</span>Memory</a><a class=card href=games/tictactoe.html><span>❌</span>Tic Tac Toe</a></div>
+<script>q.oninput=e=>{const t=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(t)?'':'none')}</script></body></html>

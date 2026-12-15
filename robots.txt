@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bashirkhann6506-svg.github.io/Gamehub/sitemap.xml
