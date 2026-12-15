@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flappy Bird - GameHub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center}
+h1{color:#ffd43b}
+canvas{display:block;margin:15px auto;background:linear-gradient(#65c8ff,#d8f5ff);border:3px solid white;border-radius:12px;width:min(94vw,400px);height:auto;touch-action:manipulation}
+button{padding:13px 25px;border:0;border-radius:10px;background:#ffd43b;font-size:17px;font-weight:bold}
+p{color:#cbd5e1}
+</style>
+</head>
+<body>
+<h1>🐤 Flappy Bird</h1>
+<p>Tap or press SPACE to fly!</p>
+<canvas id="game" width="400" height="600"></canvas>
+<h2>Score: <span id="score">0</span></h2>
+<button id="restart">Restart Game</button>
+<p>GameHub • Have Fun!</p>
+<script>
+const c=document.getElementById("game"),ctx=c.getContext("2d");
+let bird,pipes,score,frame,playing,started;
+function reset(){
+ bird={x:90,y:280,v:0};
+ pipes=[];score=0;frame=0;playing=true;started=false;
+ document.getElementById("score").textContent=0;
+}
+function flap(){
+ if(!playing){reset();started=true;return}
+ started=true;bird.v=-6.5;
+}
+function draw(){
+ ctx.clearRect(0,0,400,600);
+ ctx.fillStyle="#b7edff";ctx.fillRect(0,0,400,600);
+ ctx.fillStyle="#72c65b";ctx.fillRect(0,560,400,40);
+ ctx.fillStyle="#fff";
+ for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(i*100+30,90,22,0,Math.PI*2);ctx.fill()}
+ if(started&&playing){
+  bird.v+=0.32;bird.y+=bird.v;frame++;
+  if(frame%95===0)pipes.push({x:410,top:90+Math.random()*230,passed:false});
+  pipes.forEach(p=>p.x-=2.7);
+  pipes=pipes.filter(p=>p.x>-60);
+  pipes.forEach(p=>{
+   ctx.fillStyle="#239b43";
+   ctx.fillRect(p.x,0,55,p.top);
+   ctx.fillRect(p.x,p.top+155,55,560-p.top-155);
+   if(!p.passed&&p.x+55<bird.x){p.passed=true;score++;document.getElementById("score").textContent=score}
+   if(bird.x+14>p.x&&bird.x-14<p.x+55&&(bird.y-12<p.top||bird.y+12>p.top+155))playing=false;
+  });
+  if(bird.y>548||bird.y<0)playing=false;
+ }
+ ctx.fillStyle="#ffcf33";ctx.beginPath();ctx.arc(bird.x,bird.y,15,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(bird.x+5,bird.y-5,5,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#222";ctx.beginPath();ctx.arc(bird.x+7,bird.y-5,2,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#ff7b24";ctx.fillRect(bird.x+12,bird.y,12,6);
+ if(!started||!playing){
+  ctx.fillStyle="rgba(0,0,0,.65)";ctx.fillRect(35,235,330,115);
+  ctx.fillStyle="white";ctx.textAlign="center";ctx.font="bold 25px Arial";
+  ctx.fillText(playing?"Tap to Start!":"Game Over!",200,280);
+  ctx.font="17px Arial";ctx.fillText(playing?"Fly through the pipes":"Tap Restart to play again",200,315);
+ }
+ requestAnimationFrame(draw);
+}
+c.addEventListener("pointerdown",flap);
+document.addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();flap()}});
+document.getElementById("restart").onclick=reset;
+reset();draw();
+</script>
+</body>
+</html>
