@@ -25,3 +25,25 @@ header {
   height: 65px;
   margin: 0 auto 6px;
 }
+
+header img.site-logo {
+  width: 35px !important;
+  height: 35px !important;
+  max-width: 35px !important;
+  margin: 0 auto 5px !important;
+}
+EOFcat >> style.css <<'EOF'
+
+header img.site-logo {
+  width: 35px !important;
+  height: 35px !important;
+  max-width: 35px !important;
+  margin: 0 auto 5px !important;
+}
+
+header img.site-logo {
+  width: 35px !important;
+  height: 35px !important;
+  max-width: 35px !important;
+  margin: 0 auto 5px !important;
+}
