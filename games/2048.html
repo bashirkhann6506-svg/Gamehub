@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2048 Puzzle Game - GameHub</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{text-align:center;font-family:Arial;background:#171923;color:white}
+.board{width: min(92vw,360px);aspect-ratio:1;margin:20px auto;background:#333;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-radius:12px}
+.tile{background:#555;border-radius:8px;display:grid;place-items:center;font-size:clamp(20px,7vw,34px);font-weight:bold;color:white}
+.tile[data-v="2"]{background:#eee4da;color:#333}
+.tile[data-v="4"]{background:#ede0c8;color:#333}
+.tile[data-v="8"]{background:#f2b179}
+.tile[data-v="16"]{background:#f59563}
+.tile[data-v="32"]{background:#f67c5f}
+.tile[data-v="64"]{background:#f65e3b}
+.tile[data-v="128"],.tile[data-v="256"],.tile[data-v="512"],.tile[data-v="1024"],.tile[data-v="2048"]{background:#edc850;color:#222}
+button{padding:12px 22px;border:0;border-radius:8px;font-weight:bold}
+</style>
+</head>
+<body>
+<p><a href="../index.html">← Home</a></p>
+<h1>🧩 2048</h1>
+<p>Join numbers and reach 2048!</p>
+<h3>Score: <span id="score">0</span></h3>
+<div class="board" id="board"></div>
+<button onclick="init()">Restart</button>
+<p>Use arrow keys or swipe on your phone.</p>
+<script>
+const board=document.getElementById('board');
+const scoreEl=document.getElementById('score');
+let a,score;
+function init(){
+a=Array(16).fill(0);score=0;
+spawn();spawn();draw();
+}
+function spawn(){
+let empty=a.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+if(empty.length)a[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<.9?2:4;
+}
+function draw(){
+board.innerHTML='';
+a.forEach(v=>{
+let d=document.createElement('div');
+d.className='tile';d.textContent=v||'';
+if(v)d.dataset.v=v;
+board.appendChild(d);
+});
+scoreEl.textContent=score;
+}
+function move(dir){
+let old=a.join(',');
+for(let n=0;n<4;n++){
+let ids=[];
+for(let k=0;k<4;k++){
+let r=dir==='up'?k:dir==='down'?3-k:n;
+let c=dir==='left'?k:dir==='right'?3-k:n;
+ids.push(dir==='left'||dir==='right'?n*4+c:r*4+n);
+}
+let line=ids.map(i=>a[i]).filter(v=>v);
+for(let j=0;j<line.length-1;j++){
+if(line[j]===line[j+1]){
+line[j]*=2;score+=line[j];line.splice(j+1,1);
+}
+}
+while(line.length<4)line.push(0);
+ids.forEach((id,j)=>a[id]=line[j]);
+}
+if(old!==a.join(',')){spawn();draw();
+if(a.includes(2048))setTimeout(()=>alert('You reached 2048! You win!'),100);
+else if(!a.includes(0)&&!['up','down','left','right'].some(d=>canMove(d)))setTimeout(()=>alert('Game over! Score: '+score),100);
+}
+}
+function canMove(d){
+let copy=a.slice();
+moveCheck(d);
+let changed=copy.join(',')!==a.join(',');
+a=copy;return changed;
+}
+function moveCheck(d){
+for(let n=0;n<4;n++){
+let ids=[];
+for(let k=0;k<4;k++){
+let r=d==='up'?k:d==='down'?3-k:n;
+let c=d==='left'?k:d==='right'?3-k:n;
+ids.push(d==='left'||d==='right'?n*4+c:r*4+n);
+}
+let l=ids.map(i=>a[i]).filter(v=>v);
+for(let j=0;j<l.length-1;j++)if(l[j]===l[j+1]){l[j]*=2;l.splice(j+1,1)}
+while(l.length<4)l.push(0);
+ids.forEach((id,j)=>a[id]=l[j]);
+}
+}
+document.addEventListener('keydown',e=>{
+let d={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
+if(d){e.preventDefault();move(d)}
+});
+let sx=0,sy=0;
+board.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+board.addEventListener('touchend',e=>{
+let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;
+move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+},{passive:true});
+init();
+</script>
+</body>
+</html>
