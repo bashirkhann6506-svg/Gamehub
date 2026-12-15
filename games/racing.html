@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Racing Game</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{text-align:center}
+canvas{background:#333;width:90%;max-width:350px;border:3px solid white}
+button{padding:15px;margin:5px}
+</style>
+</head>
+<body>
+<h1>🏎️ Car Racing</h1>
+<canvas id="c" width="300" height="450"></canvas>
+<p>Score: <span id="s">0</span></p>
+<button onclick="move(-1)">⬅️</button>
+<button onclick="move(1)">➡️</button>
+<button onclick="start()">Restart</button>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let car=130,enemy=100,ey=0,score=0,run=false;
+function move(n){car=Math.max(10,Math.min(250,car+n*30))}
+function start(){car=130;enemy=100;ey=0;score=0;run=true;loop()}
+function loop(){
+if(!run)return;
+x.fillStyle='#444';x.fillRect(0,0,300,450);
+x.fillStyle='white';for(let i=0;i<450;i+=80)x.fillRect(145,i,8,40);
+x.fillStyle='red';x.fillRect(enemy,ey,35,55);
+x.fillStyle='cyan';x.fillRect(car,370,35,55);
+ey+=5;
+if(ey>450){ey=-60;enemy=Math.random()*250;score++;s.textContent=score}
+if(ey>370&&ey<425&&Math.abs(car-enemy)<35){run=false;alert('Game Over! Score: '+score);return}
+requestAnimationFrame(loop)
+}
+start();
+</script>
+</body>
+</html>
