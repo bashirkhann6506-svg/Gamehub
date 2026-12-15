@@ -8,3 +8,14 @@ canvas{background:#000;max-width:100%;touch-action:none}
 button{padding:10px 16px;border:0;border-radius:8px;background:#7c4dff;color:#fff;font-size:16px;margin:4px}
 .grid{display:grid;gap:8px;margin:12px auto;max-width:340px}
 .cell{padding:0;aspect-ratio:1;background:#1c1e3a;font-size:32px}
+
+.site-logo {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
+header {
+  text-align: center;
+}
