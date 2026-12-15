@@ -19,3 +19,9 @@ button{padding:10px 16px;border:0;border-radius:8px;background:#7c4dff;color:#ff
 header {
   text-align: center;
 }
+
+.site-logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 6px;
+}
